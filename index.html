@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algebra & Pre-Calculus Study Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding-bottom: 40px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #2c3e50, #4a6491);
+            color: white;
+            padding: 30px 0;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .units-nav {
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .units-nav h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .unit-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+        
+        .unit-btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .unit-btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+        
+        .unit-btn.active {
+            background-color: #2c3e50;
+        }
+        
+        .unit-content {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            display: none;
+        }
+        
+        .unit-content.active {
+            display: block;
+        }
+        
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        h3 {
+            color: #3498db;
+            margin: 25px 0 15px 0;
+        }
+        
+        h4 {
+            color: #2c3e50;
+            margin: 20px 0 10px 0;
+        }
+        
+        p {
+            margin-bottom: 15px;
+        }
+        
+        ul, ol {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+        
+        .math {
+            font-family: 'Cambria Math', 'Times New Roman', serif;
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #3498db;
+            overflow-x: auto;
+        }
+        
+        .important {
+            background-color: #fffde7;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #ffc107;
+        }
+        
+        .study-plan {
+            background-color: #e8f5e9;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .checklist {
+            background-color: #f0f8ff;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .quick-ref {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .ref-card {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-top: 4px solid #3498db;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .unit-buttons {
+                flex-direction: column;
+            }
+            
+            .unit-btn {
+                width: 100%;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .quick-ref {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <h1>Algebra & Pre-Calculus Study Guide</h1>
+                <p class="subtitle">Complete reference for Units 1-5 covering Real & Complex Numbers, Exponents, Polynomials, Factoring, and Quadratic Functions</p>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="units-nav">
+            <h2>Study Units</h2>
+            <div class="unit-buttons">
+                <button class="unit-btn active" data-unit="unit1">Unit 1: Numbers & Exponents</button>
+                <button class="unit-btn" data-unit="unit2">Unit 2: Exponential Models</button>
+                <button class="unit-btn" data-unit="unit3">Unit 3: Polynomial Operations</button>
+                <button class="unit-btn" data-unit="unit4">Unit 4: Factoring Quadratics</button>
+                <button class="unit-btn" data-unit="unit5">Unit 5: Quadratic Functions</button>
+                <button class="unit-btn" data-unit="study">Study Strategy</button>
+            </div>
+        </div>
+        
+        <!-- Unit 1 Content -->
+        <div id="unit1" class="unit-content active">
+            <h2>Unit 1: Real & Complex Numbers, Radicals & Rational Exponents</h2>
+            
+            <h3>A. Number Families Hierarchy</h3>
+            <div class="math">
+                <p>Complex Numbers (a + bi)</p>
+                <p>├── Real Numbers (all points on number line)</p>
+                <p>│   ├── Rational Numbers (can be fractions p/q)</p>
+                <p>│   │   ├── Integers (..., -2, -1, 0, 1, 2, ...)</p>
+                <p>│   │   │   ├── Whole Numbers (0, 1, 2, ...)</p>
+                <p>│   │   │   │   └── Natural Numbers (1, 2, 3, ...)</p>
+                <p>│   │   │   └── Negative Integers</p>
+                <p>│   │   └── Terminating/Repeating Decimals</p>
+                <p>│   └── Irrational Numbers (π, √2, e - non-repeating decimals)</p>
+                <p>└── Imaginary Numbers (bi, where b ≠ 0)</p>
+            </div>
+            
+            <div class="important">
+                <p><strong>Key Insight:</strong> √(-1) = i (imaginary unit)</p>
+            </div>
+            
+            <h3>B. Radical ↔ Rational Exponent Conversion</h3>
+            <p><strong>Core Formula:</strong> \( \sqrt[n]{a^m} = a^{m/n} \)</p>
+            
+            <div class="math">
+                <p><strong>Examples:</strong></p>
+                <p>• \( \sqrt{x} = x^{1/2} \)</p>
+                <p>• \( \sqrt[3]{x^2} = x^{2/3} \)</p>
+                <p>• \( \frac{1}{\sqrt[4]{x^3}} = x^{-3/4} \)</p>
+            </div>
+            
+            <h3>C. The 7 Exponent Rules (MEMORIZE THESE)</h3>
+            <ol>
+                <li><strong>Product Rule:</strong> \( a^m \cdot a^n = a^{m+n} \)</li>
+                <li><strong>Quotient Rule:</strong> \( \frac{a^m}{a^n} = a^{m-n} \)</li>
+                <li><strong>Power Rule:</strong> \( (a^m)^n = a^{m \cdot n} \)</li>
+                <li><strong>Power of Product:</strong> \( (ab)^m = a^m b^m \)</li>
+                <li><strong>Power of Quotient:</strong> \( \left(\frac{a}{b}\right)^m = \frac{a^m}{b^m} \)</li>
+                <li><strong>Zero Exponent:</strong> \( a^0 = 1 \) (where \( a \neq 0 \))</li>
+                <li><strong>Negative Exponent:</strong> \( a^{-m} = \frac{1}{a^m} \)</li>
+            </ol>
+            
+            <h3>D. Solving Equations with Rational Exponents</h3>
+            <p><strong>Strategy:</strong> Isolate variable → raise both sides to reciprocal exponent</p>
+            
+            <div class="math">
+                <p><strong>Example:</strong> \( x^{2/3} = 4 \)</p>
+                <p>1. Raise both sides to \( 3/2 \): \( (x^{2/3})^{3/2} = 4^{3/2} \)</p>
+                <p>2. Simplify: \( x = (\sqrt{4})^3 = 2^3 = 8 \)</p>
+            </div>
+            
+            <h3>E. Story Problems with Area/Volume</h3>
+            <p><strong>Formulas to know:</strong></p>
+            <ul>
+                <li>Area of square: \( A = s^2 \) → \( s = \sqrt{A} = A^{1/2} \)</li>
+                <li>Volume of cube: \( V = s^3 \) → \( s = \sqrt[3]{V} = V^{1/3} \)</li>
+                <li>Surface area of cube: \( SA = 6s^2 \) → \( s = \sqrt{SA/6} \)</li>
+            </ul>
+        </div>
+        
+        <!-- Unit 2 Content -->
+        <div id="unit2" class="unit-content">
+            <h2>Unit 2: Exponential Models</h2>
+            
+            <h3>A. Growth & Decay Models</h3>
+            
+            <h4>1. Tuple & Frequency Model:</h4>
+            <div class="math">
+                <p>\[ P(t) = P_0 \cdot b^{t/f} \]</p>
+                <p>• \( b \) = tuple factor (e.g., "doubles" → b = 2)</p>
+                <p>• \( f \) = frequency (time per tuple)</p>
+            </div>
+            
+            <h4>2. Rate & Frequency Model:</h4>
+            <div class="math">
+                <p>\[ P(t) = P_0(1 + r)^{t/f} \]</p>
+                <p>• \( r \) = rate (e.g., 5% → r = 0.05)</p>
+                <p>• Use \( 1 - r \) for decay</p>
+            </div>
+            
+            <h3>B. Interest Models</h3>
+            
+            <h4>1. Periodic Compounding:</h4>
+            <div class="math">
+                <p>\[ A(t) = P\left(1 + \frac{r}{n}\right)^{nt} \]</p>
+                <p>• \( n \) = compounding periods per year</p>
+                <p>• \( r \) = annual rate</p>
+            </div>
+            
+            <h4>2. Continuous Compounding:</h4>
+            <div class="math">
+                <p>\[ A(t) = Pe^{rt} \]</p>
+                <p>• \( e \approx 2.71828 \)</p>
+            </div>
+            
+            <h3>C. Solving for Time (Logarithms Required)</h3>
+            <p><strong>3-Step Process:</strong></p>
+            <ol>
+                <li><strong>Substitute</strong> known values into model</li>
+                <li><strong>Isolate</strong> exponential term: \( b^x = c \)</li>
+                <li><strong>Apply log:</strong> \( x = \frac{\log(c)}{\log(b)} \)</li>
+            </ol>
+            
+            <p><strong>For continuous compounding:</strong> Use natural log (ln)</p>
+            
+            <div class="math">
+                <p><strong>Example:</strong> Find when investment triples</p>
+                <p>\[ 3000 = 1000e^{0.05t} \]</p>
+                <p>\[ 3 = e^{0.05t} \]</p>
+                <p>\[ \ln(3) = 0.05t \]</p>
+                <p>\[ t = \frac{\ln(3)}{0.05} \approx 21.97 \text{ years} \]</p>
+            </div>
+        </div>
+        
+        <!-- Unit 3 Content -->
+        <div id="unit3" class="unit-content">
+            <h2>Unit 3: Polynomial Operations</h2>
+            
+            <h3>A. Polynomial Vocabulary</h3>
+            
+            <h4>• Degree: Highest exponent (determines name)</h4>
+            <ul>
+                <li>0: constant</li>
+                <li>1: linear</li>
+                <li>2: quadratic</li>
+                <li>3: cubic</li>
+                <li>4: quartic</li>
+            </ul>
+            
+            <h4>• Number of terms:</h4>
+            <ul>
+                <li>1 term: monomial</li>
+                <li>2 terms: binomial</li>
+                <li>3 terms: trinomial</li>
+                <li>4+: polynomial</li>
+            </ul>
+            
+            <h3>B. Standard Form</h3>
+            <p>Arrange terms in <strong>descending degree</strong></p>
+            <div class="math">
+                <p><strong>Example:</strong> \( 3x^2 - 5 + 4x^3 - 2x \) becomes \( 4x^3 + 3x^2 - 2x - 5 \)</p>
+            </div>
+            
+            <h3>C. Multiplication Methods</h3>
+            <ol>
+                <li><strong>Distributive Property:</strong> \( a(b + c) = ab + ac \)</li>
+                <li><strong>FOIL</strong> (for binomials): First, Outer, Inner, Last</li>
+                <li><strong>Area/Box Method:</strong> Organize in grid</li>
+                <li><strong>Vertical Multiplication:</strong> Like multi-digit numbers</li>
+            </ol>
+            
+            <h3>D. Special Products (SHORTCUTS)</h3>
+            
+            <h4>1. Square of Binomial:</h4>
+            <div class="math">
+                <p>\[ (a + b)^2 = a^2 + 2ab + b^2 \]</p>
+                <p>\[ (a - b)^2 = a^2 - 2ab + b^2 \]</p>
+            </div>
+            
+            <h4>2. Difference of Squares:</h4>
+            <div class="math">
+                <p>\[ (a + b)(a - b) = a^2 - b^2 \]</p>
+            </div>
+            
+            <h3>E. GCF Factoring</h3>
+            <p><strong>Steps:</strong></p>
+            <ol>
+                <li>Find GCF of coefficients (prime factorization)</li>
+                <li>Find GCF of variables (lowest exponent)</li>
+                <li>Factor out GCF</li>
+            </ol>
+            
+            <div class="math">
+                <p><strong>Example:</strong> \( 12x^3y^2 - 8x^2y \)</p>
+                <p>• Coefficient GCF: 4</p>
+                <p>• Variable GCF: \( x^2y \) (lowest powers)</p>
+                <p>• Factored: \( 4x^2y(3xy - 2) \)</p>
+            </div>
+        </div>
+        
+        <!-- Unit 4 Content -->
+        <div id="unit4" class="unit-content">
+            <h2>Unit 4: Factoring Quadratics</h2>
+            
+            <h3>A. Trinomial with \( a = 1 \)</h3>
+            <div class="math">
+                <p>\[ x^2 + bx + c \]</p>
+            </div>
+            <p><strong>Find two numbers that:</strong></p>
+            <ul>
+                <li>Multiply to \( c \)</li>
+                <li>Add to \( b \)</li>
+            </ul>
+            
+            <div class="math">
+                <p><strong>Example:</strong> \( x^2 + 5x + 6 \)</p>
+                <p>• Numbers: 2 and 3 (2×3=6, 2+3=5)</p>
+                <p>• Factored: \( (x + 2)(x + 3) \)</p>
+            </div>
+            
+            <h3>B. Trinomial with \( a \neq 1 \)</h3>
+            <div class="math">
+                <p>\[ ax^2 + bx + c \]</p>
+            </div>
+            
+            <p><strong>AC Method:</strong></p>
+            <ol>
+                <li>Multiply \( a \cdot c \)</li>
+                <li>Find factors of \( ac \) that add to \( b \)</li>
+                <li>Rewrite middle term, factor by grouping</li>
+            </ol>
+            
+            <div class="math">
+                <p><strong>Example:</strong> \( 2x^2 + 7x + 3 \)</p>
+                <p>1. \( a \cdot c = 6 \)</p>
+                <p>2. Factors of 6 that add to 7: 1 and 6</p>
+                <p>3. \( 2x^2 + 1x + 6x + 3 \)</p>
+                <p>4. Group: \( x(2x+1) + 3(2x+1) \)</p>
+                <p>5. Result: \( (2x+1)(x+3) \)</p>
+            </div>
+            
+            <div class="important">
+                <h3>C. ALWAYS Check for GCF First!</h3>
+                <p>Before any factoring method, check for common factors.</p>
+            </div>
+        </div>
+        
+        <!-- Unit 5 Content -->
+        <div id="unit5" class="unit-content">
+            <h2>Unit 5: Quadratic Functions & Graphs</h2>
+            
+            <h3>A. Three Quadratic Forms</h3>
+            
+            <h4>1. Standard Form:</h4>
+            <div class="math">
+                <p>\[ y = ax^2 + bx + c \]</p>
+                <p>• y-intercept = \( c \)</p>
+                <p>• Vertex at \( x = -\frac{b}{2a} \)</p>
+            </div>
+            
+            <h4>2. Vertex Form:</h4>
+            <div class="math">
+                <p>\[ y = a(x-h)^2 + k \]</p>
+                <p>• Vertex = \( (h, k) \)</p>
+                <p>• Axis of symmetry: \( x = h \)</p>
+            </div>
+            
+            <h4>3. Factored Form:</h4>
+            <div class="math">
+                <p>\[ y = a(x-r_1)(x-r_2) \]</p>
+                <p>• Roots/x-intercepts = \( r_1, r_2 \)</p>
+                <p>• Vertex x-coordinate = midpoint of roots</p>
+            </div>
+            
+            <h3>B. Transformations (from Parent \( y = x^2 \))</h3>
+            <div class="math">
+                <p>\[ y = a(x-h)^2 + k \]</p>
+            </div>
+            <ul>
+                <li><strong>\( a \):</strong> vertical stretch/compression & reflection
+                    <ul>
+                        <li>\( |a| > 1 \): narrower</li>
+                        <li>\( 0 < |a| < 1 \): wider</li>
+                        <li>\( a < 0 \): opens downward</li>
+                    </ul>
+                </li>
+                <li><strong>\( h \):</strong> horizontal shift (opposite sign)</li>
+                <li><strong>\( k \):</strong> vertical shift</li>
+            </ul>
+            
+            <h3>C. Graphing from Vertex Form</h3>
+            <p><strong>5-Point Method:</strong></p>
+            <ol>
+                <li>Plot vertex \( (h, k) \)</li>
+                <li>Move 1 unit left/right: \( y = k + a \)</li>
+                <li>Move 2 units left/right: \( y = k + 4a \)</li>
+                <li>Use symmetry for other side</li>
+                <li>Connect with smooth curve</li>
+            </ol>
+            
+            <h3>D. Writing Equation from Graph</h3>
+            <p><strong>Steps:</strong></p>
+            <ol>
+                <li>Identify vertex \( (h, k) \) → \( y = a(x-h)^2 + k \)</li>
+                <li>Pick another point \( (x, y) \) on graph</li>
+                <li>Substitute into equation, solve for \( a \)</li>
+            </ol>
+            
+            <h3>E. Domain, Range, Intervals</h3>
+            <ul>
+                <li><strong>Domain of all quadratics:</strong> \( (-\infty, \infty) \)</li>
+                <li><strong>Range:</strong>
+                    <ul>
+                        <li>If opens up (\( a > 0 \)): \( [k, \infty) \)</li>
+                        <li>If opens down (\( a < 0 \)): \( (-\infty, k] \)</li>
+                    </ul>
+                </li>
+                <li><strong>Increasing/Decreasing:</strong>
+                    <ul>
+                        <li>Vertex divides graph</li>
+                        <li>For \( a > 0 \): decreasing \( (-\infty, h] \), increasing \( [h, \infty) \)</li>
+                        <li>For \( a < 0 \): increasing \( (-\infty, h] \), decreasing \( [h, \infty) \)</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+        
+        <!-- Study Strategy Content -->
+        <div id="study" class="unit-content">
+            <h2>Master Study Strategy</h2>
+            
+            <div class="study-plan">
+                <h3>Weekly Study Plan (2-Week Prep):</h3>
+                
+                <h4>Week 1: Foundation</h4>
+                <ul>
+                    <li><strong>Days 1-2:</strong> Unit 1 - Exponent rules, radicals (drill 7 rules daily)</li>
+                    <li><strong>Days 3-4:</strong> Unit 2 - All 4 exponential models (create comparison chart)</li>
+                    <li><strong>Days 5-7:</strong> Unit 3 - Polynomial operations & special products</li>
+                </ul>
+                
+                <h4>Week 2: Application</h4>
+                <ul>
+                    <li><strong>Days 1-3:</strong> Unit 4 - Factoring all types (practice 10 problems/day)</li>
+                    <li><strong>Days 4-7:</strong> Unit 5 - Quadratics in all forms, graphing, transformations</li>
+                </ul>
+            </div>
+            
+            <h3>Active Recall Techniques:</h3>
+            <ol>
+                <li><strong>Flashcards:</strong>
+                    <ul>
+                        <li>Front: \( (a+b)^2 = ? \)</li>
+                        <li>Back: \( a^2 + 2ab + b^2 \)</li>
+                        <li>Include: all 7 exponent rules, 4 exponential models, special products</li>
+                    </ul>
+                </li>
+                <li><strong>Concept Maps:</strong> Connect related ideas
+                    <div class="math">
+                        <p>Rational Exponents → Exponent Rules → Exponential Models → Logarithms</p>
+                        <p>Radicals → Solving Equations → Applications</p>
+                    </div>
+                </li>
+                <li><strong>Practice Problems by Type:</strong>
+                    <ul>
+                        <li>Do 5 problems from each numbered topic in your lists</li>
+                        <li>Time yourself to simulate quiz conditions</li>
+                    </ul>
+                </li>
+            </ol>
+            
+            <h3>Common Pitfalls to Avoid:</h3>
+            <ul>
+                <li>Forgetting to check GCF before factoring</li>
+                <li>Mixing up \( (a+b)^2 \) with \( a^2+b^2 \) (MISSING 2ab!)</li>
+                <li>Confusing growth factor (1+r) with decay factor (1-r)</li>
+                <li>Misplacing h in vertex form: \( (x-h)^2 \) means shift RIGHT h units</li>
+                <li>Not rationalizing denominators when required</li>
+            </ul>
+            
+            <div class="checklist">
+                <h3>Quiz Day Checklist:</h3>
+                <ul>
+                    <li>✓ 7 exponent rules memorized</li>
+                    <li>✓ Can identify all number family relationships</li>
+                    <li>✓ Can write all 4 exponential models from description</li>
+                    <li>✓ Can factor trinomials with a=1 and a≠1</li>
+                    <li>✓ Can convert between quadratic forms</li>
+                    <li>✓ Can list transformations from vertex form</li>
+                    <li>✓ Can find domain/range from graph</li>
+                </ul>
+            </div>
+            
+            <h3>Quick Reference Sheet</h3>
+            <div class="quick-ref">
+                <div class="ref-card">
+                    <h4>Exponential Models:</h4>
+                    <ul>
+                        <li>Tuple: \( P_0 \cdot b^{t/f} \)</li>
+                        <li>Rate: \( P_0(1 ± r)^{t/f} \)</li>
+                        <li>Compound: \( P(1 + r/n)^{nt} \)</li>
+                        <li>Continuous: \( Pe^{rt} \)</li>
+                    </ul>
+                </div>
+                
+                <div class="ref-card">
+                    <h4>Special Products:</h4>
+                    <ul>
+                        <li>\( (a+b)^2 = a^2+2ab+b^2 \)</li>
+                        <li>\( (a-b)^2 = a^2-2ab+b^2 \)</li>
+                        <li>\( (a+b)(a-b) = a^2-b^2 \)</li>
+                    </ul>
+                </div>
+                
+                <div class="ref-card">
+                    <h4>Quadratic Vertex:</h4>
+                    <ul>
+                        <li>Standard form: \( x = -b/(2a) \)</li>
+                        <li>Vertex form: \( (h, k) \)</li>
+                        <li>Factored form: midpoint of roots</li>
+                    </ul>
+                </div>
+                
+                <div class="ref-card">
+                    <h4>Number Families Mnemonic:</h4>
+                    <p><strong>"No Worker In Quilting Retreat Is Perfect"</strong></p>
+                    <p>Natural, Whole, Integer, Rational, Real, Irrational (Complex outside)</p>
+                </div>
+            </div>
+            
+            <div class="important">
+                <p><strong>Final Tip:</strong> The most important skill is <strong>recognizing problem types</strong>. When you see a problem, ask: "Which unit/topic does this belong to?" Then apply the specific strategy for that type.</p>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Study Guide Created from Complete Algebra & Pre-Calculus Curriculum</p>
+            <p>Use this guide alongside your textbook and practice problems for best results.</p>
+        </div>
+    </div>
+    
+    <script>
+        // JavaScript for tab functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const unitButtons = document.querySelectorAll('.unit-btn');
+            const unitContents = document.querySelectorAll('.unit-content');
+            
+            // Function to switch between units
+            function switchUnit(unitId) {
+                // Remove active class from all buttons and contents
+                unitButtons.forEach(btn => btn.classList.remove('active'));
+                unitContents.forEach(content => content.classList.remove('active'));
+                
+                // Add active class to clicked button and corresponding content
+                document.querySelector(`[data-unit="${unitId}"]`).classList.add('active');
+                document.getElementById(unitId).classList.add('active');
+            }
+            
+            // Add click event listeners to all unit buttons
+            unitButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const unitId = this.getAttribute('data-unit');
+                    switchUnit(unitId);
+                });
+            });
+            
+            // Set the first unit as active by default (already done in HTML)
+        });
+    </script>
+</body>
+</html>
